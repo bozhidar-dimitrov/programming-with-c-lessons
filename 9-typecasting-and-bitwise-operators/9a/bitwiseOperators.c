@@ -57,6 +57,26 @@ int main(void) {
     unsigned char f = a ^ b;
     printf("F:%u\n", f);
 
+    //a:     00000110
+    //a << 2:00011000
+    unsigned char g = a << 2;
+    printf("G:%u\n", g);
+
+    //a:     00000110
+    //a >> 2:00000001
+    unsigned char h = a >> 2;
+    printf("H:%u\n", h);
+
+    int x = 5;
+    //1 << x == 2 ^ x
+    unsigned char j = 1 << 5;
+    printf("J:%u\n", j);
+    
+    unsigned long long a2 = 45123781723L;
+    int varBits = sizeof(a2) * 8;
+    for (int i = varBits - 1; i >=0; i--) {
+        printf("%d", (a2 >> i) & 1);
+    }
 
     return 0;
 }
