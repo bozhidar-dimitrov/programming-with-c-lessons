@@ -61,7 +61,6 @@ int main(void) {
     unsigned char f = a ^ b;
     printf("F:%u\n", f);
 
-
     /*
      * a:       00000110
      * a << 2   00011000 
@@ -79,6 +78,15 @@ int main(void) {
     int x = 5;
     //2^x == 1 << x
     printf("2^5 == %d\n", 1 << x);
+
+    unsigned long long test = 3242342156892L;  
+                          
+    unsigned char x1 = (test >> 6) & 1;
+
+    size_t variableBits = sizeof(test) * 8;
+    for (int i = variableBits - 1; i >= 0; i--) {
+        printf("%d", (test >> i) & 1); //11000000
+    }
 
     return 0;
 }
